@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Hussain | Geospatial Research Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-dark: #0F1C3F;
+            --primary-blue: #2A5CAA;
+            --accent-teal: #2A9D8F;
+            --light-bg: #F8FAFC;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .portfolio-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Navigation */
+        .portfolio-nav {
+            background: var(--primary-dark);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .nav-brand span {
+            color: var(--accent-teal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent-teal);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: 'Merriweather', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: var(--light-bg);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .contact-icon {
+            background: var(--accent-teal);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* About Me Section Enhanced Styles */
+        .about-me-section {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-profile {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .profile-image-container {
+            position: relative;
+            width: 280px;
+            height: 320px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .profile-image-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-image-container:hover .profile-image {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 28, 63, 0.9);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .personal-info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #E2E8F0;
+        }
+
+        .personal-info-title {
+            font-family: 'Merriweather', serif;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-teal);
+            font-size: 1.6rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            background: var(--light-bg);
+        }
+
+        .info-item i {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .info-content {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            min-width: 160px;
+        }
+
+        .info-value {
+            color: #4a5568;
+            flex: 1;
+        }
+
+        .career-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--accent-teal);
+        }
+
+        .career-title {
+            font-family: 'Merriweather', serif;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.4rem;
+        }
+
+        .career-title i {
+            color: var(--primary-blue);
+            background: #e8f4f8;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+        }
+
+        .about-text strong {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .academic-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #e2e8f0;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            width: 60px;
+            height: 60px;
+            background: #e8f4f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .highlight h4 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .highlight p {
+            margin: 0;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 60px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-teal);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-top: 10px;
+        }
+
+        /* Research Showcase */
+        .research-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .research-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid #E2E8F0;
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            padding: 25px;
+            background: var(--primary-dark);
+            color: white;
+            position: relative;
+            text-align: center;
+        }
+
+        .card-category {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-teal);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .card-date {
+            color: var(--accent-teal);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .card-description {
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .tech-tag {
+            background: #E8F4F8;
+            color: var(--primary-blue);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: var(--transition);
+            padding: 10px 20px;
+            background: var(--light-bg);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 250px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card-link:hover {
+            color: white;
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Media Gallery */
+        .media-gallery {
+            background: var(--light-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .media-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .media-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .media-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .media-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .media-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: var(--light-bg);
+            border-radius: 8px;
+        }
+
+        /* Skills Visualization */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background: var(--light-bg);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--accent-teal);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-blue);
+        }
+
+        .timeline-item {
+            padding-left: 80px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .timeline-date {
+            color: var(--accent-teal);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Icons Bar */
+        .contact-icons-bar {
+            background: var(--primary-dark);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-icon-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .contact-icon-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon-large {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-icon-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* Icon Colors */
+        .linkedin-icon {
+            color: #0077B5;
+        }
+
+        .email-icon {
+            color: #EA4335;
+        }
+
+        .drive-icon {
+            color: #34A853;
+        }
+
+        .whatsapp-icon {
+            color: #25D366;
+        }
+
+        /* Footer */
+        .portfolio-footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .research-showcase, .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .contact-icons-bar {
+                gap: 20px;
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section {
+                padding: 40px 20px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .contact-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                padding-left: 60px;
+            }
+            
+            .timeline-icon {
+                left: 5px;
+                width: 35px;
+                height: 35px;
+            }
+            
+            .contact-icons-bar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .contact-icon-link {
+                min-width: 70px;
+            }
+            
+            .contact-icon-large {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+            
+            /* About section responsive */
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .profile-image-container {
+                width: 250px;
+                height: 300px;
+            }
+            
+            .info-content {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .info-label {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        <!-- Navigation -->
+        <nav class="portfolio-nav">
+            <div class="nav-brand">Ali<span>Hussain</span></div>
+            <div class="nav-links">
+                <a href="#about" class="nav-link active">About</a>
+                <a href="#research" class="nav-link">Research</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#media" class="nav-link">Media</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#timeline" class="nav-link">Timeline</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Geospatial Research & Remote Sensing Portfolio</h1>
+                <p class="hero-subtitle">
+                    BS Space Science | GIS Analyst | Spatial Data Researcher<br>
+                    Preparing for Master's in Geodesy & Remote Sensing / GIS & Remote Sensing
+                </p>
+                
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        University of The Punjab
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-map-marked-alt"></i>
+                        GIS Analyst | AOS Tech
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-award"></i>
+                        NASA Space Apps 2025 Participant
+                    </div>
+                <div class="badge">
+                            <i class="fas fa-graduation-cap"></i>
+                             Graduation-Expected 2026
+                        </div>
+            </div>
+        </section>
+
+        <!-- Contact Bar -->
+        <div class="contact-bar">
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <span>alihussain.k.pak@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <span>+92 311 8547452 | +92 355 5045522</span>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <span>Hunza, Gilgit Baltistan, Pakistan</span>
+            </div>
+        </div>
+
+        <!-- ===== ADDED: Enhanced About Me Section ===== -->
+        <section class="section about-me-section" id="about">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">My academic journey and aspirations in geospatial science</p>
+                </div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-profile">
+                    <div class="profile-image-container">
+                        <img src="https://media.licdn.com/dms/image/v2/D4D03AQEQUrZ2qEgXgQ/profile-displayphoto-scale_200_200/B4DZh74qrsH4AY-/0/1754425111414?e=2147483647&v=beta&t=WnWEbwHw_EtTxDznOtwaAOK3hSjUYprXmjjLxkXK4nI" 
+     alt="Profile Picture" 
+     width="300" 
+     height="300">
+                        <div class="image-overlay">
+                            <span>GIS Analyst & Researcher</span>
+                        </div>
+                    </div>
+                    
+                    <div class="personal-info-card">
+                        <h3 class="personal-info-title">Personal Information</h3>
+                        <div class="info-item">
+                            <i class="fas fa-user"></i>
+                            <div class="info-content">
+                                <span class="info-label">Name:</span>
+                                <span class="info-value">Ali Hussain</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-content">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value">alihussain.k.pak@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="info-content">
+                                <span class="info-label">Phone:</span>
+                                <span class="info-value">+92 311 8547452</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="info-content">
+                                <span class="info-label">Current Education:</span>
+                                <span class="info-value">Bachelor in Space Science</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-university"></i>
+                            <div class="info-content">
+                                <span class="info-label">University:</span>
+                                <span class="info-value">University of the Punjab</span>
+                            </div>
+                        </div>
+                      
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <div class="career-section">
+                        <h3 class="career-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            Why I Want to Pursue a Master's Degree
+                        </h3>
+                        <p>
+                            I want to pursue a Master’s degree in <strong>Geodesy & Remote Sensing / GIS & Remote Sensing</strong> 
+                            to build advanced knowledge of space based observation, satellite data analysis, and geospatial 
+                            technologies. My goal is to specialize in the technical and analytical aspects of earth observation 
+                            systems and their applications in environmental monitoring, urban planning, and resource management.
+                        </p>
+                    </div>
+                    
+                    <div class="career-section">
+                        <h3 class="career-title">
+                            <i class="fas fa-bullseye"></i>
+                            Career Goals
+                        </h3>
+                        <p>
+                            My career objective is to develop expertise in space science, remote sensing, and GIS, and 
+                            pursue a <strong>research oriented career</strong> in satellite data analysis and geospatial 
+                            applications. I aim to contribute to scientific understanding of earth systems while developing 
+                            practical solutions for real-world challenges through advanced geospatial methodologies.
+                        </p>
+                    </div>
+                    
+                    <div class="academic-highlights">
+                        <div class="highlight">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>Current Program</h4>
+                                <p>BS Space Science</p>
+                            </div>
+                        </div>
+                        <div class="highlight">
+                            <i class="fas fa-university"></i>
+                            <div>
+                                <h4>Institution</h4>
+                                <p>University of the Punjab</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h4>Master's Interest</h4>
+                                <p>Geodesy & Remote Sensing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Section -->
+        <section class="section" id="research">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Academic Research</h2>
+                    <p class="section-subtitle">Research projects and spatial analysis demonstrating technical expertise</p>
+                </div>
+            </div>
+
+            <div class="research-showcase">
+                <!-- Research Card 1 -->
+                 <div class="research-card">
+                    <div class="card-header">
+                        <div class="card-category" style="position: absolute; top: 0; right: 0">Competition Winner</div>
+                        <h3 class="card-title"style="color: white; padding-right: 100px;">Cartography & Map Design</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date">
+                            <i class="far fa-calendar"></i>
+                            Nov 2025
+                        </div>
+                        <p class="card-description">
+                            Award-winning map design that earned 1st place in professional cartography competition. 
+                            Demonstrated advanced thematic representation and spatial data visualization techniques.
+                        </p>
+                        <div class="card-tech">
+                            <span class="tech-tag">Cartography</span>
+                            <span class="tech-tag">Visualization</span>
+                            <span class="tech-tag">Award Winner</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1N39eTQDCnFMscjCsYqQF1iByO2ZxozGg?usp=sharing" 
+                           class="card-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Award Materials
+                        </a>
+                    </div>
+                </div>
+                <!-- Research Card 2 -->
+                <div class="research-card">
+                    <div class="card-header">
+                        <div class="card-category" style="position: absolute; top: 0; right: 0">Hydrology Research</div>
+                        <h3 class="card-title"style="color: white; padding-right: 100px;">Watershed & Dam Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date">
+                            <i class="far fa-calendar"></i>
+                            Oct 2024 - Mar 2025
+                        </div>
+                        <p class="card-description">
+                            Comprehensive analysis of watershed dynamics and dam impacts using ArcGIS spatial analysis tools. 
+                            Examined water flow patterns, drainage networks, and environmental impacts through advanced GIS methodologies.
+                        </p>
+                        <div class="card-tech">
+                            <span class="tech-tag">ArcGIS</span>
+                            <span class="tech-tag">Hydrological Modeling</span>
+                            <span class="tech-tag">Spatial Analysis</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1V-b0Pf76qIcRIcfLOJgIv_z3BlQGS9yw?usp=sharing" 
+                           class="card-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Research Materials
+                        </a>
+                    </div>
+                </div>
+                <!-- Research Card 3 -->
+                <div class="research-card">
+                    <div class="card-header">
+                        <div class="card-category" style="position: absolute; top: 0; right: 0">Land Use Research</div>
+                        <h3 class="card-title"style="color: white; padding-right: 100px;">Land Cover Change Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date">
+                            <i class="far fa-calendar"></i>
+                            Dec 2024
+                        </div>
+                        <p class="card-description">
+                            Temporal analysis of land use changes using multi-spectral satellite imagery. 
+                            Research poster awarded 2nd place in University Research Poster Competition 2024.
+                        </p>
+                        <div class="card-tech">
+                            <span class="tech-tag">Remote Sensing</span>
+                            <span class="tech-tag">Land Use</span>
+                            <span class="tech-tag">Temporal Analysis</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/16j7f7ni-c9QZMLOcg6wXepj3ZUqr6mkn?usp=sharing" 
+                           class="card-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Research Poster
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">Professional and academic projects showcasing practical application of geospatial technologies</p>
+                </div>
+            </div>
+
+            <div class="research-showcase">
+                <!-- Project 1 - International Project (Centered) -->
+                 <div class="research-card">
+                    <div class="card-header">
+                        <div class="card-category" style="position: absolute; top: 0; right: 0">App Development</div>
+                        <h3 class="card-title"style="color: white; padding-right: 100px;">GeoFeast PU Campus Navigation</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date">
+                            <i class="far fa-calendar"></i>
+                            Sept 2025 - Present
+                        </div>
+                        <p class="card-description">
+                            GIS-based campus navigation with route optimization and food delivery zones. 
+                            Integrating spatial analysis with user interface design for enhanced campus mobility.
+                        </p>
+                        <div class="card-tech">
+                            <span class="tech-tag">Web GIS</span>
+                            <span class="tech-tag">Route Optimization</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1SgpIw_ECoGI78padSXUrafgWciAA4P-a?usp=sharing" 
+                           class="card-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Development Materials
+                        </a>
+                    </div>
+                </div>
+
+               
+
+                <!-- Project 2 -->
+                  <div class="research-card">
+                    <div class="card-header">
+                        <div class="card-category" style="position: absolute; top: 0; right: 0">International Project</div>
+                        <h3 class="card-title"style="color: white; padding-right: 100px;"">HEAPS Digitization - Saudi Arabia</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date">
+                            <i class="far fa-calendar"></i>
+                            May - Jul 2024
+                        </div>
+                        <p class="card-description">
+                            Large-scale digitization of land records and spatial data infrastructure. 
+                            Implemented QA/QC protocols and spatial database management for informed decision-making.
+                        </p>
+                        <div class="card-tech">
+                            <span class="tech-tag">GIS</span>
+                            <span class="tech-tag">Digitization</span>
+                            <span class="tech-tag">QA/QC</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1PZdsNIKvB_tkZNUrr_uE19fbUPIg6QdM?usp=sharing" 
+                           class="card-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Project Documentation
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="research-card">
+                    <div class="card-header">
+                        <div class="card-category" style="position: absolute; top: 0; right: 0">NASA Challenge</div>
+                        <h3 class="card-title"style="color: white; padding-right: 100px;">Space Apps Challenge 2025</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date">
+                            <i class="far fa-calendar"></i>
+                            Oct 2025
+                        </div>
+                        <p class="card-description">
+                            Global NASA hackathon solving Earth and space challenges. 
+                            Earned Outstanding Participation certificate for innovative application of remote sensing data.
+                        </p>
+                        <div class="card-tech">
+                            <span class="tech-tag">NASA</span>
+                            <span class="tech-tag">Hackathon</span>
+                            <span class="tech-tag">Earth Observation</span>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1Nggi7M1NF5N2Hou3blBV_Ka5GRc_UTau?usp=sharing" 
+                           class="card-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Challenge Submission
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media Gallery -->
+        <section class="section media-gallery" id="media">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Project Media & Documentation</h2>
+                    <p class="section-subtitle">Visual documentation and project materials showcasing technical expertise</p>
+                </div>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Media Item 1 -->
+                <div class="media-card">
+                    <div class="media-preview">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <div class="media-content">
+                        <h3 class="media-title">GIS Maps & Cartography</h3>
+                        <p>Collection of professional maps, spatial analyses, and cartographic designs</p>
+                        <a href="https://drive.google.com/drive/folders/1N39eTQDCnFMscjCsYqQF1iByO2ZxozGg?usp=sharing" 
+                           class="media-link" target="_blank">
+                            <i class="fas fa-folder-open"></i>
+                            Open Folder
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Media Item 2 -->
+                <div class="media-card">
+                    <div class="media-preview">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="media-content">
+                        <h3 class="media-title">Certifications & Awards</h3>
+                        <p>ESRI certifications, competition awards, and academic recognitions</p>
+                        <a href="https://drive.google.com/drive/folders/1PimX05vKlzbkMGv_kI39WuDEpg9_tYro?usp=sharing" 
+                           class="media-link" target="_blank">
+                            <i class="fas fa-award"></i>
+                            View Certificates
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Media Item 3 -->
+                <div class="media-card">
+                    <div class="media-preview">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="media-content">
+                        <h3 class="media-title">Research Posters</h3>
+                        <p>Academic research posters and presentation materials</p>
+                        <a href="https://drive.google.com/drive/folders/16j7f7ni-c9QZMLOcg6wXepj3ZUqr6mkn?usp=sharing" 
+                           class="media-link" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            View Posters
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Media Item 4 -->
+                <div class="media-card">
+                    <div class="media-preview">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="media-content">
+                        <h3 class="media-title">Code & Scripts</h3>
+                        <p>GIS automation scripts, Python tools, and spatial analysis code</p>
+                        <a href="https://drive.google.com/drive/folders/17AK-LUGCUj2nIw1T5JaYHY0-rgEgFiTm?usp=sharing" 
+                           class="media-link" target="_blank">
+                            <i class="fab fa-python"></i>
+                            View Code Samples
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section" id="skills">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Technical Expertise</h2>
+                    <p class="section-subtitle">Comprehensive skill set in geospatial technologies and remote sensing</p>
+                </div>
+            </div>
+
+            <div class="skills-container">
+                <!-- GIS & Remote Sensing -->
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <h3>GIS & Remote Sensing</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">ArcGIS</div>
+                        <div class="skill-item">ERDAS IMAGINE</div>
+                        <div class="skill-item">Google Earth Engine</div>
+                        <div class="skill-item">Google Earth Pro</div>
+                        <div class="skill-item">Watershed Modeling</div>
+                        <div class="skill-item">Spatial Analysis</div>
+                        <div class="skill-item">Map Processing</div>
+                    </div>
+                </div>
+
+                <!-- Programming -->
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Programming & Development</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">Python</div>
+                        <div class="skill-item">JavaScript</div>
+                        <div class="skill-item">GeoServer</div>
+                        <div class="skill-item">Web GIS</div>
+                        <div class="skill-item">ArcMap</div>
+                        <div class="skill-item">Raster Analysis</div>
+                    </div>
+                </div>
+
+                <!-- Professional -->
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Professional Skills</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">Data Quality Assurance</div>
+                        <div class="skill-item">Spatial Database Management</div>
+                        <div class="skill-item">Research Methodology</div>
+                        <div class="skill-item">Cartographic Design</div>
+                        <div class="skill-item">Project Management</div>
+                        <div class="skill-item">Technical Documentation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="section" id="timeline">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Academic & Professional Journey</h2>
+                    <p class="section-subtitle">Key milestones in my geospatial research and professional development</p>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">May 2025 - Present</div>
+                        <h3>GIS Analyst - AOS Tech</h3>
+                        <p>Conducting quality control and quality assurance of GIS data. Supporting spatial data processing and analysis for client projects.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Oct-Nov 2025</div>
+                        <h3>Awards & Competitions</h3>
+                        <p>1st Place in Map Layout Design Competition (GIS DAY 2025). Outstanding Participation in NASA Space Apps Challenge 2025.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">May-Jul 2024</div>
+                        <h3>HEAPS Digitization Project - Saudi Arabia</h3>
+                        <p>Digitized land records and spatial data using GIS technologies. Performed spatial analysis for informed decision making.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022 - 2026</div>
+                        <h3>BS Space Science - University of Punjab</h3>
+                        <p>Current GPA: 3.17. Specializing in geospatial technologies, remote sensing applications, and spatial data analysis.</p>
+                    </div>
+                </div>
+                 <!-- Timeline Item 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date"> SEP 2025 - ongoing</div>
+                        <h3>GeoFeast PU - Campus Navigation & Food Delivery App</h3>
+                        <p>Applied GIS, spatial analysis, and web mapping technologies to build GeoFeast PU, an app that provides real-time campus navigation and defines optimized food delivery zones, demonstrating the integration of geospatial tools into consumer-facing platforms.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Nov-Dec 2025</div>
+                        <h3>ESRI Certifications</h3>
+                        <p>Completed multiple ESRI certifications in imagery analysis, deep learning applications, and raster functions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+      
+
+        <!-- Contact Icons Bar -->
+        <div class="contact-icons-bar" id="contact">
+            <a href="https://www.linkedin.com/in/ali-hussain-885173298" class="contact-icon-link" target="_blank">
+                <div class="contact-icon-large linkedin-icon">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+                <span class="contact-icon-label">LinkedIn</span>
+            </a>
+            
+            <a href="mailto:alihussain.k.pak@gmail.com" class="contact-icon-link">
+                <div class="contact-icon-large email-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <span class="contact-icon-label">Email</span>
+            </a>
+            
+            <a href="https://drive.google.com/drive/folders/10z6angMiPdLsAuVpuZZ81r0ajDg95imM?usp=sharing" 
+               class="contact-icon-link" target="_blank">
+                <div class="contact-icon-large drive-icon">
+                    <i class="fab fa-google-drive"></i>
+                </div>
+                <span class="contact-icon-label">Google Drive</span>
+            </a>
+            
+            <a href="https://wa.me/923118547452" class="contact-icon-link" target="_blank">
+                <div class="contact-icon-large whatsapp-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <span class="contact-icon-label">WhatsApp</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="portfolio-footer">
+            <div class="footer-content">
+                <h3 style="font-family: 'Merriweather', serif; margin-bottom: 20px;">Ali Hussain</h3>
+                <p>Geospatial Researcher | GIS Analyst | Remote Sensing Specialist</p>
+                
+                <p class="footer-text" style="margin-top: 10px;">
+                    © 2025 Ali Hussain. All research materials and projects are original work.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Highlight active section on scroll
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate cards
+        document.querySelectorAll('.research-card, .media-card, .skill-category, .highlight, .career-section, .personal-info-card, .profile-image-container').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Timeline animation
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-20px)';
+            item.style.transition = `opacity 0.6s ease ${index * 0.2}s, transform 0.6s ease ${index * 0.2}s`;
+            observer.observe(item);
+        });
+
+        // Initialize cards as visible on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.research-card, .media-card, .skill-category, .timeline-item, .highlight, .career-section, .personal-info-card, .profile-image-container').forEach(card => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
